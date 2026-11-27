@@ -1,15 +1,158 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Atividade API</title>
+    <title>Atividade API - Lista</title>
+
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
 </head>
+
 <body>
-    
 
+    <header>
+        <div id="topo">
+            <h1>Lista de Tarefas</h1>
 
-    <script  src="script.js"></script>
+            <div id="botoes_topo">
+                <button id="abrir_compartilhamento" aria-label="Compartilhamento">
+                    <span class="material-symbols-outlined">share</span>
+                </button>
+
+                <button id="abrir_configuracoes" aria-label="Configurações">
+                    <span class="material-symbols-outlined">settings</span>
+                </button>
+            </div>
+        </div>
+
+        <p>Organize suas atividades e acompanhe seu progresso.</p>
+
+        <section id="progresso">
+            <h2>Progresso geral</h2>
+
+            <p>
+                <span id="num_concluídas">0</span>
+                de
+                <span id="total_tarefas">0</span>
+                concluídas
+            </p>
+
+            <div id="barra_progresso">
+                <div id="porcentagem_progresso"></div>
+            </div>
+        </section>
+    </header>
+
+    <main>
+
+        <section id="adicionar_tarefa">
+            <button id="abrir_adicionar">Adicionar tarefa</button>
+        </section>
+
+        <section id="filtros">
+            <h2>Suas tarefas</h2>
+
+            <button id="todas">Todas</button>
+            <button id="pendentes">Pendentes</button>
+            <button id="finalizadas">Concluídas</button>
+        </section>
+
+        <section id="tarefas">
+            <div id="lista_tarefas"></div>
+        </section>
+
+    </main>
+
+    <dialog id="janela_adicionar">
+
+        <h2 id="titulo_janela">Nova tarefa</h2>
+
+        <form id="form_tarefa">
+
+            <label for="titulo_tarefa">Título da tarefa</label>
+
+            <input type="text" id="titulo_tarefa" placeholder="Ex: Estudar Python...">
+
+            <label for="descricao_tarefa">Descrição para tarefa (opcional)</label>
+
+            <textarea id="descricao_tarefa" placeholder="Descreva sua tarefa..."></textarea>
+
+            <p class="mensagem_dialogo" role="status"></p>
+
+            <div class="botoes_janela">
+                <button type="button" class="fechar_janela" id="fechar_adicionar">
+                    Cancelar
+                </button>
+
+                <button type="submit" id="adicionar">
+                    Adicionar tarefa
+                </button>
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <dialog id="janela_compartilhamento">
+
+        <section id="compartilhamento">
+            <h2>Compartilhar e importar</h2>
+
+            <button id="compartilhar_lista">
+                Copiar lista completa
+            </button>
+
+            <button id="exportar_arquivo">
+                Exportar tarefas
+            </button>
+
+            <label for="importar_arquivo">Importar tarefas</label>
+
+            <input type="file" id="importar_arquivo" accept=".json">
+
+            <p class="mensagem_dialogo" role="status"></p>
+
+            <button class="fechar_janela" id="fechar_compartilhamento">
+                Fechar
+            </button>
+        </section>
+
+    </dialog>
+
+    <dialog id="janela_configuracoes">
+
+        <section id="configuracoes">
+            <h2>Configurações</h2>
+
+            <label>
+                <input type="checkbox" id="notificacoes">
+                Ativar notificações
+            </label>
+
+            <label>
+                <input type="checkbox" id="vibracao" checked>
+                Ativar vibração
+            </label>
+
+            <label>
+                <input type="checkbox" id="som" checked>
+                Ativar sons
+            </label>
+
+            <p class="mensagem_dialogo" role="status"></p>
+
+            <button class="fechar_janela" id="fechar_configuracoes">
+                Fechar
+            </button>
+        </section>
+
+    </dialog>
+
+    <div id="mensagem" role="status"></div>
+
+    <script src="script.js"></script>
+
 </body>
 </html>
