@@ -393,10 +393,16 @@ main {
 }
 
 .tarefa .data_tarefa {
-    font-size: 12px;
+    font-size: 12.5px;
     font-weight: 500;
+    line-height: 1.45;
+    white-space: normal;
     color: var(--texto-suave);
-    margin-top: 2px;
+    margin-top: 4px;
+}
+
+.tarefa .data_tarefa + .data_tarefa {
+    margin-top: 0;
 }
 
 /* Estado concluído: cor verde + título riscado + checkbox marcado */
@@ -484,8 +490,9 @@ dialog {
     width: calc(100% - 24px);
     max-width: 470px;
     max-height: 88vh;
+    max-height: 90dvh;
 
-    padding: 24px 20px;
+    padding: 22px 18px;
 
     background-color: var(--superficie);
     color: var(--texto);
@@ -494,6 +501,7 @@ dialog {
     border-radius: 26px;
 
     overflow-y: auto;
+    overscroll-behavior: contain;
     box-shadow: var(--sombra-dialogo);
 }
 
@@ -541,9 +549,12 @@ dialog h2 {
 }
 
 #titulo_tarefa,
-#descricao_tarefa {
+#descricao_tarefa,
+#prazo_tarefa {
     width: 100%;
-    padding: 14px;
+    max-width: 100%;
+    min-width: 0;
+    padding: 13px 14px;
 
     background-color: var(--fundo);
     color: var(--texto);
@@ -564,20 +575,41 @@ dialog h2 {
 }
 
 #titulo_tarefa:hover,
-#descricao_tarefa:hover {
+#descricao_tarefa:hover,
+#prazo_tarefa:hover {
     border-color: #8fa6cb;
 }
 
 #titulo_tarefa:focus,
-#descricao_tarefa:focus {
+#descricao_tarefa:focus,
+#prazo_tarefa:focus {
     background-color: var(--superficie);
     border-color: var(--primaria);
     box-shadow: 0 0 0 3px rgba(11, 87, 208, 0.16);
 }
 
+#titulo_tarefa:focus-visible,
+#descricao_tarefa:focus-visible,
+#prazo_tarefa:focus-visible {
+    outline: 2px solid var(--primaria);
+    outline-offset: 2px;
+}
+
 #descricao_tarefa {
-    min-height: 120px;
+    min-height: 96px;
     resize: vertical;
+}
+
+#prazo_tarefa {
+    display: block;
+    min-height: 50px;
+    color-scheme: light;
+}
+
+#prazo_tarefa::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 6px;
 }
 
 .botoes_janela {
@@ -755,13 +787,13 @@ dialog h2 {
 /* Mensagens temporárias */
 #mensagem {
     position: fixed;
-    bottom: 20px;
+    bottom: 18px;
     left: 50%;
     transform: translateX(-50%);
 
     width: max-content;
     max-width: calc(100vw - 28px);
-    padding: 14px 22px;
+    padding: 13px 18px;
 
     background-color: #162235;
     color: #f4f7fc;
@@ -771,8 +803,10 @@ dialog h2 {
 
     font-size: 14px;
     font-weight: 500;
+    line-height: 1.45;
     text-align: center;
     overflow-wrap: anywhere;
+    word-break: break-word;
 
     box-shadow: 0 8px 24px rgba(10, 22, 46, 0.28);
     z-index: 1000;
@@ -792,6 +826,7 @@ dialog h2 {
     font-weight: 500;
     line-height: 1.45;
     overflow-wrap: anywhere;
+    word-break: break-word;
 }
 
 #mensagem:empty,
@@ -902,6 +937,10 @@ dialog h2 {
     .tarefa button {
         min-height: 40px;
         padding: 9px 18px;
+    }
+
+    #descricao_tarefa {
+        min-height: 115px;
     }
 
     dialog {

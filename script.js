@@ -6,6 +6,7 @@ const porcentagem_progresso = document.querySelector('#porcentagem_progresso');
 const form_tarefa = document.querySelector('#form_tarefa');
 const titulo_tarefa = document.querySelector('#titulo_tarefa');
 const descricao_tarefa = document.querySelector('#descricao_tarefa');
+const prazo_tarefa = document.querySelector('#prazo_tarefa');
 const adicionar = document.querySelector('#adicionar');
 
 const todas = document.querySelector('#todas');
@@ -92,15 +93,35 @@ form_tarefa.addEventListener('submit', function(evento) { //envia os dados da ta
 
     let titulo = titulo_tarefa.value.trim();
     let descricao = descricao_tarefa.value.trim();
+    let prazo = prazo_tarefa.value;
 
     if(titulo == ''){
         mostrar_mensagem('Digite um título para a sua tarefa!');
     }
     else{
+        if(prazo != '' && (tarefa_editando === null || prazo !== tarefas[tarefa_editando].prazo)){
+            let data_prazo = new Date(prazo);
+            let agora = new Date();
+
+            let limite = new Date();
+            limite.setFullYear(limite.getFullYear() + 5); //getFullYear - sintaxe nova
+
+            if(isNaN(data_prazo.getTime()) || data_prazo <= agora){
+                mostrar_mensagem('Escolha uma data e hora futuras.');
+                return;
+            }
+
+            if(data_prazo > limite){
+                mostrar_mensagem('Escolha um prazo de até 5 anos.');
+                return;
+            }
+        }
+
         if(tarefa_editando !== null){ //se tarefa_editando não é NULL, significa que o cliente está editando alguma tarefa,
                                       //assim não é adicionado nenhuma outra tarefa, e sim, editada a tarefa da posição da variável
             tarefas[tarefa_editando].titulo = titulo;
             tarefas[tarefa_editando].descricao = descricao;
+            tarefas[tarefa_editando].prazo = prazo;
             enviar_notificacao('Tarefa editada: ' + titulo);
             efeito_sonoro(500);
             iniciar_vibracao();
@@ -110,7 +131,8 @@ form_tarefa.addEventListener('submit', function(evento) { //envia os dados da ta
                 titulo: titulo,
                 descricao: descricao,
                 concluida: false,
-                data_criacao: new Date().toISOString()
+                data_criacao: new Date().toISOString(),
+                prazo: prazo
             };
 
             tarefas.push(tarefa);
@@ -126,12 +148,48 @@ form_tarefa.addEventListener('submit', function(evento) { //envia os dados da ta
         form_tarefa.reset(); //reset - sintaxe nova
         janela_adicionar.close();
 
-        if (tarefa_editando !== null) {
-            mostrar_mensagem('Tarefa editada!');
+        let texto_confirmacao;
+
+        if(tarefa_editando !== null){
+            texto_confirmacao = 'Tarefa editada!';
         }
-        else {
-            mostrar_mensagem('Tarefa adicionada!');
+        else{
+            texto_confirmacao = 'Tarefa adicionada!';
         }
+
+        if(prazo != ''){
+            let diferenca = new Date(prazo).getTime() - Date.now();
+
+            if (diferenca <= 0){
+                texto_confirmacao += ' O prazo já passou.';
+            }
+            else{
+                let horas_totais = Math.floor(diferenca / (1000 * 60 * 60));
+                let dias = Math.floor(horas_totais / 24);
+                let horas = horas_totais % 24;
+
+                if(horas_totais == 0){
+                    texto_confirmacao += ' Falta menos de 1 hora.';
+                }
+                else {
+                    let palavra_dia = 'dias';
+                    let palavra_hora = 'horas';
+
+                    if (dias == 1) {
+                        palavra_dia = 'dia';
+                    }
+
+                    if (horas == 1) {
+                        palavra_hora = 'hora';
+                    }
+
+                    texto_confirmacao += ' Faltam ' + dias + ' ' + palavra_dia +
+                        ' e ' + horas + ' ' + palavra_hora + '.';
+                }
+            }
+        }
+
+        mostrar_mensagem(texto_confirmacao);
 
         salvar_tarefas();
         tarefa_editando = null;
@@ -220,6 +278,7 @@ function mostrar_tarefas() {
 
             titulo_tarefa.value = tarefas[i].titulo;
             descricao_tarefa.value = tarefas[i].descricao;
+            prazo_tarefa.value = tarefas[i].prazo || '';
 
             titulo_janela.textContent = 'Editar tarefa';
             adicionar.textContent = 'Salvar alterações';
@@ -280,8 +339,27 @@ function mostrar_tarefas() {
         bloco_tarefa.appendChild(titulo); //adiciona o título dentro do bloco
         bloco_tarefa.appendChild(descricao); //adiciona a descrição dentro do bloco
         bloco_tarefa.appendChild(data_tarefa); //adiciona a data dentro do bloco
-        bloco_tarefa.appendChild(botoes_tarefa);
 
+        if(typeof tarefas[i].prazo == 'string' && tarefas[i].prazo != ''){
+            let data_prazo = new Date(tarefas[i].prazo);
+
+            if(!isNaN(data_prazo.getTime())){
+                let data = data_prazo.toLocaleDateString('pt-BR');
+
+                let hora = data_prazo.toLocaleTimeString('pt-BR', {
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+
+                let prazo = document.createElement('p');
+                prazo.classList.add('data_tarefa');
+                prazo.textContent = 'Prazo: ' + data + ' às ' + hora;
+
+                bloco_tarefa.appendChild(prazo);
+            }
+        }
+
+        bloco_tarefa.appendChild(botoes_tarefa); //adiciona a div de botões dentro do bloco
         lista_tarefas.appendChild(bloco_tarefa); //adiciona o bloco dentro da lista //appendchild - sintaxe nova
     }
 }
@@ -518,6 +596,24 @@ importar_arquivo.addEventListener('change', async function(){
             if(!tarefa || typeof tarefa.titulo != 'string' || tarefa.titulo.trim() == '' || typeof tarefa.descricao != 'string' || typeof tarefa.concluida != 'boolean' || typeof tarefa.data_criacao != 'string' || isNaN(Date.parse(tarefa.data_criacao))){ //isnan - sintaxe nova
                 mostrar_mensagem('O arquivo contém uma tarefa inválida.');
                 return;
+            }
+
+            if(tarefa.prazo !== undefined){
+                if(typeof tarefa.prazo != 'string'){
+                    mostrar_mensagem('O arquivo contém um prazo inválido.');
+                    return;
+                }
+
+                if(tarefa.prazo != ''){
+                    let campo_teste = document.createElement('input');
+                    campo_teste.type = 'datetime-local';
+                    campo_teste.value = tarefa.prazo;
+
+                    if (campo_teste.value == ''){
+                        mostrar_mensagem('O arquivo contém um prazo inválido.');
+                        return;
+                    }
+                }
             }
         }
 
