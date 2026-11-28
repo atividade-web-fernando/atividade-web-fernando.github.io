@@ -505,7 +505,7 @@ dialog h2 {
     margin: 0;
 }
 
-#compartilhar_lista,
+#compartilhar_link,
 #exportar_arquivo {
     display: block;
 
@@ -524,7 +524,7 @@ dialog h2 {
     font-weight: 500;
 }
 
-#compartilhar_lista:hover,
+#compartilhar_link:hover,
 #exportar_arquivo:hover {
     background-color: #d9c8f1;
 }

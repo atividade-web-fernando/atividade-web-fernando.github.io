@@ -14,7 +14,7 @@ const finalizadas = document.querySelector('#finalizadas');
 
 const lista_tarefas = document.querySelector('#lista_tarefas');
 
-const compartilhar_lista = document.querySelector('#compartilhar_lista');
+const compartilhar_link = document.querySelector('#compartilhar_link');
 const importar_arquivo = document.querySelector('#importar_arquivo');
 const exportar_arquivo = document.querySelector('#exportar_arquivo');
 
@@ -98,6 +98,9 @@ form_tarefa.addEventListener('submit', function(evento) { //envia os dados da ta
                                       //assim não é adicionado nenhuma outra tarefa, e sim, editada a tarefa da posição da variável
             tarefas[tarefa_editando].titulo = titulo;
             tarefas[tarefa_editando].descricao = descricao;
+            enviar_notificacao('Tarefa editada: ' + titulo);
+            efeito_sonoro(500);
+            iniciar_vibracao();
         }
         else{
             let tarefa = {
@@ -108,6 +111,7 @@ form_tarefa.addEventListener('submit', function(evento) { //envia os dados da ta
             };
 
             tarefas.push(tarefa);
+            enviar_notificacao('Tarefa adicionada: ' + titulo);
             efeito_sonoro(440, 'adicionar');
             iniciar_vibracao();
         }
@@ -152,6 +156,7 @@ function mostrar_tarefas() {
 
             if(checkbox.checked){
                 bloco_tarefa.classList.add('concluida');
+                enviar_notificacao('Tarefa concluída: ' + tarefas[i].titulo);
                 efeito_sonoro(600);
                 iniciar_vibracao()
             }
@@ -211,15 +216,46 @@ function mostrar_tarefas() {
 
         excluir.addEventListener('click', function(){
             let confirmacao = confirm('Deseja excluir esta tarefa?'); //confirm - sintaxe nova
+            let titulo_excluido = tarefas[i].titulo
 
             if(confirmacao){
                 tarefas.splice(i, 1); //splice - sintaxe nova
                 salvar_tarefas();
                 mostrar_tarefas();
                 atualizar_barra_progresso();
+                enviar_notificacao('Tarefa excluída: ' + titulo_excluido);
+                efeito_sonoro(350);
+                iniciar_vibracao();
             }
         });
 
+        let copiar = document.createElement('button');
+        copiar.textContent = 'Copiar';
+
+        copiar.addEventListener('click', async function(){
+            let texto = 'Tarefa: ' + tarefas[i].titulo;
+
+            if(tarefas[i].descricao != ''){
+                texto += '\nDescrição: ' + tarefas[i].descricao;
+            }
+
+            if(tarefas[i].concluida){
+                texto += '\nStatus: Concluída';
+            }
+            else{
+                texto += '\nStatus: Pendente';
+            }
+
+            try {
+                await navigator.clipboard.writeText(texto);
+                alert('Tarefa copiada!');
+            }
+            catch (erro){
+                alert('Não foi possível copiar a tarefa.');
+            }
+        });
+
+        botoes_tarefa.appendChild(copiar); //adiciona o botão copiar dentro da div de botões
         botoes_tarefa.appendChild(editar); //adiciona o botão editar dentro da div de botões
         botoes_tarefa.appendChild(excluir); //adiciona o botão excluir dentro da div de botões
         bloco_tarefa.appendChild(checkbox); //adiciona o checkbox dentro do bloco
@@ -310,7 +346,7 @@ function salvar_tarefas(){ //feita para não perder as tarefas ao atualizar a p�
 //     oscillator.onended = () => audio.close();
 // }
 
-async function efeito_sonoro(frequencia, tipo){
+async function efeito_sonoro(frequencia, tipo){ //função para todos os efeitos sonoros do site
     if (!som.checked){
         return;
     }
@@ -325,12 +361,17 @@ async function efeito_sonoro(frequencia, tipo){
 
     oscillator.frequency.setValueAtTime(frequencia, inicio);
 
-    if (tipo == 'adicionar'){
-        duracao = 0.10;
+    if (tipo == 'adicionar') {
+        duracao = 0.24;
 
-        oscillator.frequency.linearRampToValueAtTime(
-            frequencia * 0.7,
-            inicio + duracao
+        oscillator.frequency.setValueAtTime(
+            frequencia * 1.25,
+            inicio + 0.08
+        );
+
+        oscillator.frequency.setValueAtTime(
+            frequencia * 1.5,
+            inicio + 0.16
         );
     }
     else {
@@ -360,6 +401,55 @@ function iniciar_vibracao(){
         navigator.vibrate(150);
     }
 }
+
+async function enviar_notificacao(texto){
+    if(!notificacoes.checked){
+        return;
+    }
+
+    if(!('Notification' in window)){
+        notificacoes.checked = false;
+        alert('Notificações não suportadas.');
+        return;
+    }
+
+    try {
+        const permissao = await Notification.requestPermission();
+
+        if(permissao === 'granted' && notificacoes.checked){ 
+            new Notification('Lista de Tarefas',{
+                body: texto
+            });
+        }
+        else if(permissao !== 'granted'){
+            notificacoes.checked = false;
+            alert('A permissão para notificações não foi concedida.');
+        }
+    }
+    catch(erro){
+        notificacoes.checked = false;
+        alert('Não foi possível exibir a notificação neste navegador.');
+    }
+}
+
+notificacoes.addEventListener('change', function(){
+    if(notificacoes.checked){
+        enviar_notificacao('Notificações ativadas!');
+    }
+});
+
+compartilhar_link.addEventListener('click', async function(){
+    let texto = 'Olá! Esse site eu uso para fazer minhas listas diárias. Dê uma olhada:\n'
+        + window.location.href;
+
+    try {
+        await navigator.clipboard.writeText(texto);
+        alert('Link copiado!');
+    }
+    catch (erro) {
+        alert('Não foi possível copiar o link.');
+    }
+});
 
 atualizar_filtros(); //sempre carregam os dados quando a página é atualizadd
 mostrar_tarefas(); //sempre carregam os dados quando a página é atualizadd
