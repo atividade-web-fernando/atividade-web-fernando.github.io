@@ -1,18 +1,39 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap');
 
 :root {
-    --primaria: #6750a4;
-    --primaria-escura: #4f378b;
-    --primaria-clara: #eaddff;
-    --fundo: #f8f7ff;
+    --primaria: #0b57d0;
+    --primaria-escura: #062e6f;
+    --primaria-hover: #0842a0;
+    --primaria-clara: #d3e3fd;
+    --primaria-clara-hover: #c2d7fb;
+    --primaria-suave: #e8f0fe;
+    --primaria-borda: #a8c7fa;
+
+    --fundo: #f4f7fc;
     --superficie: #ffffff;
-    --superficie-alternativa: #f3edf7;
-    --texto: #1c1b1f;
-    --texto-secundario: #49454f;
-    --borda: #cac4d0;
-    --sucesso: #386a46;
-    --sucesso-fundo: #e1f2e3;
+    --superficie-alternativa: #edf2fa;
+    --superficie-hover: #e2eaf7;
+
+    --texto: #181c24;
+    --texto-secundario: #444b57;
+    --texto-suave: #525b6b;
+
+    --borda: #c2ccdc;
+    --borda-suave: #dbe3f0;
+
+    --sucesso: #146c2e;
+    --sucesso-fundo: #e6f4ea;
+    --sucesso-hover: #d8eedf;
+    --sucesso-borda: #a8dab5;
+
+    --erro: #b3261e;
+    --erro-fundo: #fce8e6;
+    --erro-hover: #f7d4d0;
+    --erro-borda: #f2b8b5;
+
+    --sombra-suave: 0 1px 3px rgba(11, 87, 208, 0.08), 0 4px 12px rgba(24, 28, 36, 0.05);
+    --sombra-media: 0 4px 14px rgba(11, 87, 208, 0.22), 0 2px 6px rgba(24, 28, 36, 0.08);
+    --sombra-dialogo: 0 14px 38px rgba(10, 30, 70, 0.22), 0 4px 12px rgba(10, 30, 70, 0.1);
 }
 
 * {
@@ -22,20 +43,31 @@
     font-family: 'Roboto', Arial, sans-serif;
 }
 
+html {
+    background-color: var(--fundo);
+    -webkit-text-size-adjust: 100%;
+}
+
 body {
     min-height: 100vh;
     background-color: var(--fundo);
     color: var(--texto);
-    padding: 35px 20px;
+    padding: 20px 14px 88px;
+    overflow-x: hidden;
+    line-height: 1.5;
 }
 
-button, input, textarea {
+button,
+input,
+textarea {
     font: inherit;
+    color: inherit;
 }
 
 button {
     cursor: pointer;
-    transition: background-color 0.2s, transform 0.2s;
+    touch-action: manipulation;
+    transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.14s ease;
 }
 
 button:active {
@@ -45,226 +77,279 @@ button:active {
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
-    outline: 3px solid #b69df1;
-    outline-offset: 3px;
+    outline: 3px solid var(--primaria);
+    outline-offset: 2px;
 }
 
+/* Cabeçalho */
 header {
+    width: 100%;
     max-width: 900px;
-    margin: 0 auto 25px;
+    margin: 0 auto 18px;
 }
 
 #topo {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 15px;
-    margin-bottom: 10px;
+    gap: 12px;
+    margin-bottom: 8px;
 }
 
 #topo h1 {
-    font-size: 38px;
+    font-size: clamp(1.6rem, 6vw, 2.35rem);
     font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--texto);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
 }
 
 header > p {
-    font-size: 15px;
+    font-size: 14px;
     color: var(--texto-secundario);
-    margin-bottom: 25px;
+    margin-bottom: 18px;
     line-height: 1.5;
 }
 
 #botoes_topo {
     display: flex;
-    gap: 10px;
+    align-items: center;
+    gap: 8px;
     flex-shrink: 0;
 }
 
 #botoes_topo button {
-    width: 48px;
-    height: 48px;
+    width: 44px;
+    height: 44px;
 
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
 
     background-color: var(--primaria-clara);
     color: var(--primaria-escura);
 
-    border: none;
+    border: 1px solid transparent;
     border-radius: 50%;
+    box-shadow: 0 1px 2px rgba(11, 87, 208, 0.1);
 }
 
 #botoes_topo button:hover {
-    background-color: #d9c8f1;
+    background-color: var(--primaria-clara-hover);
+    border-color: var(--primaria-borda);
 }
 
 .material-symbols-outlined {
     font-family: 'Material Symbols Outlined';
     font-weight: normal;
-    font-size: 24px;
+    font-size: 22px;
+    line-height: 1;
 }
 
+/* Área de progresso */
 #progresso {
-    background-color: var(--primaria-clara);
-    border-radius: 28px;
-    padding: 28px;
+    background: linear-gradient(135deg, #dce9fe 0%, #c8ddfc 100%);
+    border: 1px solid rgba(11, 87, 208, 0.16);
+    border-radius: 24px;
+    padding: 20px;
+    box-shadow: var(--sombra-suave);
 }
 
 #progresso h2 {
-    font-size: 21px;
-    color: var(--primaria-escura);
-    margin-bottom: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--primaria-hover);
+    margin-bottom: 8px;
 }
 
 #progresso p {
-    font-size: 26px;
+    font-size: 22px;
     font-weight: 700;
     color: var(--primaria-escura);
-    margin-bottom: 20px;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 16px;
+    line-height: 1.3;
 }
 
 #barra_progresso {
     width: 100%;
-    height: 14px;
-    background-color: #d0c1e8;
-    border-radius: 100px;
+    height: 12px;
+    background-color: rgba(11, 87, 208, 0.16);
+    border-radius: 999px;
     overflow: hidden;
 }
 
 #porcentagem_progresso {
     width: 0%;
+    min-width: 0;
+    max-width: 100%;
     height: 100%;
-    background-color: var(--primaria);
-    border-radius: 100px;
-    transition: width 0.4s ease;
+    background: linear-gradient(90deg, var(--primaria) 0%, #2b7de9 100%);
+    border-radius: 999px;
+    transition: width 0.35s cubic-bezier(0.2, 0, 0, 1);
 }
 
+/* Conteúdo principal */
 main {
+    width: 100%;
     max-width: 900px;
-    margin: auto;
+    margin: 0 auto;
 
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 16px;
 }
 
+/* Botão Adicionar tarefa */
 #adicionar_tarefa {
     display: flex;
-    justify-content: flex-end;
+    justify-content: stretch;
 }
 
 #abrir_adicionar {
-    min-height: 52px;
-    padding: 15px 30px;
+    width: 100%;
+    min-height: 50px;
+    padding: 14px 26px;
 
     background-color: var(--primaria);
-    color: white;
+    color: #ffffff;
 
     border: none;
-    border-radius: 100px;
+    border-radius: 16px;
 
-    font-size: 16px;
-    font-weight: 500;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
 
-    box-shadow: 0 3px 8px rgba(103, 80, 164, 0.2);
+    box-shadow: var(--sombra-media);
 }
 
 #abrir_adicionar:hover {
-    background-color: var(--primaria-escura);
+    background-color: var(--primaria-hover);
+    box-shadow: 0 6px 18px rgba(11, 87, 208, 0.28);
 }
 
+/* Filtros */
 #filtros {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
 
     background-color: var(--superficie);
-    border: 1px solid #ece6f0;
-    border-radius: 24px;
-
-    padding: 24px;
+    border: 1px solid var(--borda-suave);
+    border-radius: 22px;
+    padding: 18px;
+    box-shadow: var(--sombra-suave);
 }
 
 #filtros h2 {
     width: 100%;
-    font-size: 22px;
-    margin-bottom: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--texto);
+    margin-bottom: 6px;
 }
 
 #filtros button {
+    flex: 1 1 0;
+    min-width: 88px;
     min-height: 44px;
-    padding: 10px 20px;
+    padding: 10px 12px;
 
-    background-color: white;
+    background-color: var(--superficie-alternativa);
     color: var(--texto-secundario);
 
-    border: 1px solid var(--borda);
-    border-radius: 100px;
+    border: 1px solid var(--borda-suave);
+    border-radius: 999px;
 
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 500;
+    text-align: center;
 }
 
 #filtros button:hover {
-    background-color: var(--superficie-alternativa);
+    background-color: var(--primaria-suave);
+    border-color: var(--primaria-borda);
+    color: var(--primaria-escura);
 }
 
 #filtros button.ativo {
-    background-color: var(--primaria-clara);
-    color: var(--primaria-escura);
-    border-color: var(--primaria-clara);
+    background-color: var(--primaria);
+    color: #ffffff;
+    border-color: var(--primaria);
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(11, 87, 208, 0.24);
 }
 
+#filtros button.ativo:hover {
+    background-color: var(--primaria-hover);
+    border-color: var(--primaria-hover);
+    color: #ffffff;
+}
+
+/* Lista de tarefas */
 #tarefas {
     background-color: var(--superficie);
-    border: 1px solid #ece6f0;
-    border-radius: 28px;
-
-    padding: 24px;
-    min-height: 180px;
+    border: 1px solid var(--borda-suave);
+    border-radius: 24px;
+    padding: 16px;
+    min-height: 160px;
+    box-shadow: var(--sombra-suave);
 }
 
 #lista_tarefas {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
 }
 
 #lista_tarefas:empty::before {
     content: "Nenhuma tarefa encontrada.";
 
     display: block;
-    padding: 45px 15px;
+    padding: 40px 16px;
+
+    background-color: var(--fundo);
+    border: 1.5px dashed var(--borda);
+    border-radius: 18px;
 
     text-align: center;
     font-size: 15px;
-    color: var(--texto-secundario);
+    font-weight: 500;
+    color: var(--texto-suave);
 }
 
+/* Cartão da tarefa */
 .tarefa {
     display: grid;
     grid-template-columns: 24px minmax(0, 1fr);
-
-    column-gap: 15px;
-    row-gap: 8px;
-
+    column-gap: 12px;
+    row-gap: 6px;
     align-items: start;
 
-    padding: 22px;
+    padding: 16px;
 
-    background-color: var(--superficie-alternativa);
-    border: 1px solid #e7e0ec;
-    border-radius: 20px;
+    background-color: var(--fundo);
+    border: 1px solid var(--borda-suave);
+    border-radius: 18px;
 
     cursor: pointer;
-    transition: background-color 0.2s, border-color 0.2s;
+    transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .tarefa:hover {
-    background-color: #ebe3f3;
-    border-color: #d0c4e2;
+    background-color: var(--superficie-alternativa);
+    border-color: var(--primaria-borda);
+    box-shadow: 0 2px 8px rgba(11, 87, 208, 0.08);
+}
+
+.tarefa:has(:focus-visible) {
+    border-color: var(--primaria);
+    box-shadow: 0 0 0 2px rgba(11, 87, 208, 0.2);
 }
 
 .tarefa input[type="checkbox"] {
@@ -282,11 +367,13 @@ main {
 .tarefa h3 {
     grid-column: 2;
 
-    font-size: 18px;
+    font-size: 16.5px;
     font-weight: 600;
-    line-height: 1.4;
+    color: var(--texto);
+    line-height: 1.38;
 
     overflow-wrap: anywhere;
+    word-break: break-word;
 }
 
 .tarefa p {
@@ -297,6 +384,7 @@ main {
     line-height: 1.5;
 
     overflow-wrap: anywhere;
+    word-break: break-word;
     white-space: pre-wrap;
 }
 
@@ -306,27 +394,41 @@ main {
 
 .tarefa .data_tarefa {
     font-size: 12px;
-    opacity: 0.75;
+    font-weight: 500;
+    color: var(--texto-suave);
+    margin-top: 2px;
 }
 
+/* Estado concluído: cor verde + título riscado + checkbox marcado */
 .tarefa.concluida {
     background-color: var(--sucesso-fundo);
-    border-color: #bbd9c1;
+    border-color: var(--sucesso-borda);
 }
 
 .tarefa.concluida:hover {
-    background-color: #d6ebda;
+    background-color: var(--sucesso-hover);
+    border-color: #8ccca0;
 }
 
 .tarefa.concluida h3 {
     text-decoration: line-through;
+    text-decoration-thickness: 2px;
     color: var(--sucesso);
+}
+
+.tarefa.concluida p {
+    color: #265434;
+}
+
+.tarefa.concluida .data_tarefa {
+    color: #2f633f;
 }
 
 .tarefa.concluida input[type="checkbox"] {
     accent-color: var(--sucesso);
 }
 
+/* Ações da tarefa */
 .botoes_tarefa {
     grid-column: 2;
 
@@ -335,204 +437,233 @@ main {
     gap: 8px;
 
     margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--borda-suave);
+}
+
+.tarefa.concluida .botoes_tarefa {
+    border-top-color: var(--sucesso-borda);
 }
 
 .tarefa button {
-    min-height: 40px;
-    padding: 9px 16px;
+    min-height: 44px;
+    padding: 9px 15px;
 
-    background-color: var(--primaria-clara);
+    background-color: var(--primaria-suave);
     color: var(--primaria-escura);
 
-    border: none;
-    border-radius: 100px;
+    border: 1px solid rgba(11, 87, 208, 0.14);
+    border-radius: 999px;
 
     font-size: 13px;
     font-weight: 500;
 }
 
 .tarefa button:hover {
-    background-color: #d9c8f1;
+    background-color: var(--primaria-clara);
+    border-color: var(--primaria-borda);
 }
 
 .tarefa .excluir {
-    background-color: #f9dedc;
-    color: #b3261e;
+    background-color: var(--erro-fundo);
+    color: var(--erro);
+    border-color: rgba(179, 38, 30, 0.18);
 }
 
 .tarefa .excluir:hover {
-    background-color: #f2b8b5;
+    background-color: var(--erro-hover);
+    border-color: var(--erro-borda);
 }
 
+/* Janelas (Dialog) */
 dialog {
     position: fixed;
     inset: 0;
     margin: auto;
 
-    width: 460px;
-    max-width: 92%;
-    max-height: 85vh;
+    width: calc(100% - 24px);
+    max-width: 470px;
+    max-height: 88vh;
 
-    padding: 30px;
+    padding: 24px 20px;
 
-    background-color: var(--superficie-alternativa);
+    background-color: var(--superficie);
     color: var(--texto);
 
-    border: none;
-    border-radius: 28px;
+    border: 1px solid var(--borda-suave);
+    border-radius: 26px;
 
     overflow-y: auto;
-
-    box-shadow: 0 8px 35px rgba(0, 0, 0, 0.18);
+    box-shadow: var(--sombra-dialogo);
 }
 
 dialog[open] {
-    animation: abrir_janela 0.2s ease;
+    animation: abrir_janela 0.2s cubic-bezier(0.2, 0, 0, 1);
 }
 
 dialog::backdrop {
-    background-color: rgba(0, 0, 0, 0.4);
-    backdrop-filter: blur(3px);
+    background-color: rgba(12, 26, 52, 0.46);
+    backdrop-filter: blur(4px);
 }
 
 @keyframes abrir_janela {
     from {
         opacity: 0;
-        transform: scale(0.95);
+        transform: scale(0.96) translateY(6px);
     }
 
     to {
         opacity: 1;
-        transform: scale(1);
+        transform: scale(1) translateY(0);
     }
 }
 
 dialog h2 {
-    font-size: 25px;
-    font-weight: 500;
-    margin-bottom: 25px;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--texto);
+    margin-bottom: 20px;
+    line-height: 1.3;
 }
 
+/* Formulário de tarefa */
 #form_tarefa {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
 }
 
 #form_tarefa label {
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 500;
     color: var(--texto-secundario);
+    margin-top: 4px;
 }
 
 #titulo_tarefa,
 #descricao_tarefa {
     width: 100%;
-    padding: 15px;
+    padding: 14px;
 
-    background-color: var(--superficie);
+    background-color: var(--fundo);
     color: var(--texto);
 
-    border: 1px solid var(--borda);
-    border-radius: 12px;
+    border: 1.5px solid var(--borda);
+    border-radius: 14px;
 
     font-size: 16px;
+    line-height: 1.45;
     outline: none;
+    transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+#titulo_tarefa::placeholder,
+#descricao_tarefa::placeholder {
+    color: var(--texto-suave);
+    opacity: 0.85;
+}
+
+#titulo_tarefa:hover,
+#descricao_tarefa:hover {
+    border-color: #8fa6cb;
 }
 
 #titulo_tarefa:focus,
 #descricao_tarefa:focus {
+    background-color: var(--superficie);
     border-color: var(--primaria);
-    box-shadow: inset 0 0 0 1px var(--primaria);
+    box-shadow: 0 0 0 3px rgba(11, 87, 208, 0.16);
 }
 
 #descricao_tarefa {
-    min-height: 125px;
+    min-height: 120px;
     resize: vertical;
 }
 
 .botoes_janela {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: flex-end;
+    flex-direction: column-reverse;
     gap: 10px;
-
-    margin-top: 15px;
+    margin-top: 14px;
 }
 
 #adicionar {
-    min-height: 46px;
-    padding: 12px 22px;
+    min-height: 48px;
+    padding: 12px 24px;
 
     background-color: var(--primaria);
-    color: white;
+    color: #ffffff;
 
     border: none;
-    border-radius: 100px;
+    border-radius: 999px;
 
-    font-size: 14px;
-    font-weight: 500;
+    font-size: 15px;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(11, 87, 208, 0.22);
 }
 
 #adicionar:hover {
-    background-color: var(--primaria-escura);
+    background-color: var(--primaria-hover);
 }
 
 .fechar_janela {
     display: block;
 
-    min-height: 44px;
+    min-height: 46px;
     padding: 12px 22px;
-    margin-top: 20px;
+    margin-top: 18px;
     margin-left: auto;
 
     background-color: transparent;
     color: var(--primaria);
 
-    border: none;
-    border-radius: 100px;
+    border: 1px solid transparent;
+    border-radius: 999px;
 
-    font-weight: 500;
-    font-size: 14px;
+    font-weight: 600;
+    font-size: 14.5px;
 }
 
 .fechar_janela:hover {
-    background-color: var(--primaria-clara);
+    background-color: var(--primaria-suave);
+    border-color: var(--primaria-borda);
 }
 
 .botoes_janela .fechar_janela {
     margin: 0;
+    width: 100%;
+    border-color: var(--borda-suave);
 }
 
+/* Compartilhamento */
 #compartilhar_link,
 #exportar_arquivo {
     display: block;
 
     width: 100%;
-    min-height: 46px;
+    min-height: 48px;
     padding: 13px 20px;
     margin-bottom: 12px;
 
-    background-color: var(--primaria-clara);
+    background-color: var(--primaria-suave);
     color: var(--primaria-escura);
 
-    border: none;
-    border-radius: 100px;
+    border: 1px solid var(--primaria-borda);
+    border-radius: 999px;
 
-    font-size: 14px;
-    font-weight: 500;
+    font-size: 14.5px;
+    font-weight: 600;
 }
 
 #compartilhar_link:hover,
 #exportar_arquivo:hover {
-    background-color: #d9c8f1;
+    background-color: var(--primaria-clara);
 }
 
 #compartilhamento label {
     display: block;
-    margin-top: 25px;
-    margin-bottom: 12px;
+    margin-top: 20px;
+    margin-bottom: 10px;
 
     font-size: 14px;
     font-weight: 500;
@@ -541,79 +672,126 @@ dialog h2 {
 
 #importar_arquivo {
     width: 100%;
+    max-width: 100%;
     padding: 12px;
 
-    background-color: white;
+    background-color: var(--fundo);
     color: var(--texto-secundario);
 
-    border: 1px solid var(--borda);
-    border-radius: 12px;
+    border: 1.5px dashed var(--borda);
+    border-radius: 16px;
 
-    font-size: 13px;
-}
-
-#importar_arquivo::file-selector-button {
-    padding: 10px 14px;
-    margin-right: 10px;
-
-    background-color: var(--primaria);
-    color: white;
-
-    border: none;
-    border-radius: 100px;
-
+    font-size: 13.5px;
     cursor: pointer;
 }
 
+#importar_arquivo:hover {
+    border-color: var(--primaria);
+    background-color: var(--primaria-suave);
+}
+
+#importar_arquivo::file-selector-button {
+    min-height: 40px;
+    padding: 8px 16px;
+    margin-right: 12px;
+
+    background-color: var(--primaria);
+    color: #ffffff;
+
+    border: none;
+    border-radius: 999px;
+
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.18s ease;
+}
+
+#importar_arquivo::file-selector-button:hover {
+    background-color: var(--primaria-hover);
+}
+
+/* Configurações */
 #configuracoes label {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 14px;
 
-    background-color: white;
+    min-height: 54px;
+    background-color: var(--fundo);
+    border: 1px solid var(--borda-suave);
 
-    padding: 17px;
-    margin-bottom: 12px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
 
     border-radius: 16px;
 
     font-size: 15px;
-    color: var(--texto-secundario);
+    font-weight: 500;
+    color: var(--texto);
 
     cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
 }
 
 #configuracoes label:hover {
-    background-color: var(--primaria-clara);
+    background-color: var(--primaria-suave);
+    border-color: var(--primaria-borda);
+}
+
+#configuracoes label:has(input:focus-visible) {
+    border-color: var(--primaria);
 }
 
 #configuracoes input[type="checkbox"] {
-    width: 21px;
-    height: 21px;
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
 
     accent-color: var(--primaria);
     cursor: pointer;
 }
 
+/* Mensagens temporárias */
 #mensagem {
     position: fixed;
-    bottom: 25px;
+    bottom: 20px;
     left: 50%;
     transform: translateX(-50%);
 
-    max-width: 90%;
-    padding: 16px 25px;
+    width: max-content;
+    max-width: calc(100vw - 28px);
+    padding: 14px 22px;
 
-    background-color: #323036;
-    color: white;
+    background-color: #162235;
+    color: #f4f7fc;
 
-    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
 
     font-size: 14px;
+    font-weight: 500;
     text-align: center;
+    overflow-wrap: anywhere;
 
-    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.15);
-    z-index: 100;
+    box-shadow: 0 8px 24px rgba(10, 22, 46, 0.28);
+    z-index: 1000;
+}
+
+.mensagem_dialogo {
+    padding: 12px 16px;
+    margin-top: 12px;
+
+    background-color: var(--primaria-suave);
+    color: var(--primaria-escura);
+
+    border: 1px solid var(--primaria-borda);
+    border-radius: 14px;
+
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
 }
 
 #mensagem:empty,
@@ -621,117 +799,155 @@ dialog h2 {
     display: none;
 }
 
-.mensagem_dialogo {
-    padding: 12px;
-    margin-top: 10px;
-
-    background-color: var(--primaria-clara);
-    color: var(--primaria-escura);
-
-    border-radius: 12px;
-
-    font-size: 14px;
-    line-height: 1.5;
-}
-
-@media (max-width: 768px) {
-
+/* Tablet e telas médias (>= 600px) */
+@media (min-width: 600px) {
     body {
-        padding: 22px 15px;
+        padding: 32px 24px 88px;
     }
 
-    #topo h1 {
-        font-size: 28px;
-    }
-
-    #botoes_topo {
-        gap: 8px;
-    }
-
-    #botoes_topo button {
-        width: 44px;
-        height: 44px;
+    header {
+        margin-bottom: 22px;
     }
 
     header > p {
-        font-size: 14px;
+        font-size: 15px;
+        margin-bottom: 22px;
     }
 
-    #progresso {
-        padding: 22px;
-        border-radius: 24px;
-    }
-
-    #progresso p {
-        font-size: 23px;
-    }
-
-    main {
-        gap: 15px;
-    }
-
-    #abrir_adicionar {
-        width: 100%;
-    }
-
-    #filtros,
-    #tarefas {
-        padding: 18px;
-        border-radius: 22px;
-    }
-
-    #filtros button {
-        flex: 1;
-        padding: 10px 8px;
-        font-size: 13px;
-    }
-
-    .tarefa {
-        padding: 17px;
-        column-gap: 10px;
-    }
-
-    .tarefa h3 {
-        font-size: 16px;
-    }
-
-    .tarefa button {
-        padding: 10px 12px;
-        font-size: 12px;
-    }
-
-    dialog {
-        padding: 24px;
-    }
-
-    #mensagem {
-        width: 90%;
-    }
-}
-
-@media (max-width: 380px) {
-
-    #topo h1 {
-        font-size: 23px;
+    #botoes_topo {
+        gap: 10px;
     }
 
     #botoes_topo button {
-        width: 40px;
-        height: 40px;
+        width: 48px;
+        height: 48px;
+    }
+
+    .material-symbols-outlined {
+        font-size: 24px;
+    }
+
+    #progresso {
+        padding: 26px 28px;
+        border-radius: 28px;
+    }
+
+    #progresso p {
+        font-size: 26px;
+        margin-bottom: 18px;
+    }
+
+    #barra_progresso {
+        height: 14px;
+    }
+
+    main {
+        gap: 20px;
+    }
+
+    #adicionar_tarefa {
+        justify-content: flex-end;
+    }
+
+    #abrir_adicionar {
+        width: auto;
+        min-height: 52px;
+        padding: 14px 30px;
+        border-radius: 999px;
+        font-size: 16px;
+    }
+
+    #filtros {
+        padding: 22px 24px;
+        border-radius: 24px;
+        gap: 10px;
+    }
+
+    #filtros h2 {
+        font-size: 20px;
+        margin-bottom: 8px;
     }
 
     #filtros button {
-        font-size: 12px;
-        padding: 10px 6px;
+        flex: 0 0 auto;
+        min-width: 112px;
+        padding: 10px 22px;
+        font-size: 14px;
+    }
+
+    #tarefas {
+        padding: 24px;
+        border-radius: 28px;
+    }
+
+    #lista_tarefas {
+        gap: 14px;
+    }
+
+    .tarefa {
+        padding: 20px 22px;
+        column-gap: 16px;
+        row-gap: 8px;
+        border-radius: 20px;
+    }
+
+    .tarefa h3 {
+        font-size: 18px;
+    }
+
+    .tarefa p {
+        font-size: 14.5px;
+    }
+
+    .tarefa button {
+        min-height: 40px;
+        padding: 9px 18px;
     }
 
     dialog {
-        padding: 20px;
+        padding: 28px;
+        border-radius: 28px;
+    }
+
+    dialog h2 {
+        font-size: 24px;
+        margin-bottom: 22px;
+    }
+
+    .botoes_janela {
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-end;
+    }
+
+    .botoes_janela .fechar_janela {
+        width: auto;
+        border-color: transparent;
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
+/* Telas muito pequenas (<= 360px) */
+@media (max-width: 360px) {
+    #filtros button {
+        flex: 1 1 calc(50% - 8px);
+        min-width: 0;
+        font-size: 13px;
+        padding: 10px 8px;
+    }
 
+    .tarefa {
+        padding: 14px 12px;
+        column-gap: 10px;
+    }
+
+    .botoes_tarefa button {
+        flex: 1 1 auto;
+        text-align: center;
+    }
+}
+
+/* Movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
     *,
     *::before,
     *::after {
