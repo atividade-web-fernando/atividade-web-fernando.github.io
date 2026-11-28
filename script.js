@@ -41,6 +41,9 @@ let tarefas= []; //lista de todas as tarefas
 let tarefa_editando = null; //variável para saber qual é a tarefa que está sendo editada, se está NULL, não tem nenhuma tarefa sendo editada
 let filtro_atual = 'todas';
 
+let tempo_mensagem; //tempo da mensagem temporária
+let mensagem_anterior; //lembrar aonde a última mensagem está no html
+
 try { //try - sintaxe nova
     let tarefas_salvas = localStorage.getItem('tarefas'); //localstorage - sintaxe nova
 
@@ -53,7 +56,7 @@ try { //try - sintaxe nova
     }
 }
 catch (erro){ //catch - sintaxe nova
-    alert('Não foi possível recuperar as tarefas salvas...');
+    mostrar_mensagem('Não foi possível recuperar as tarefas salvas...');
 }
 
 abrir_adicionar.addEventListener('click', function(){ //abre a janela de add tarefa
@@ -91,7 +94,7 @@ form_tarefa.addEventListener('submit', function(evento) { //envia os dados da ta
     let descricao = descricao_tarefa.value.trim();
 
     if(titulo == ''){
-        alert('Digite um título para a sua tarefa!');
+        mostrar_mensagem('Digite um título para a sua tarefa!');
     }
     else{
         if(tarefa_editando !== null){ //se tarefa_editando não é NULL, significa que o cliente está editando alguma tarefa,
@@ -116,13 +119,21 @@ form_tarefa.addEventListener('submit', function(evento) { //envia os dados da ta
             iniciar_vibracao();
         }
 
-        salvar_tarefas();
         atualizar_barra_progresso();
         mostrar_tarefas();
         console.log(tarefas); //remover depois
 
         form_tarefa.reset(); //reset - sintaxe nova
         janela_adicionar.close();
+
+        if (tarefa_editando !== null) {
+            mostrar_mensagem('Tarefa editada!');
+        }
+        else {
+            mostrar_mensagem('Tarefa adicionada!');
+        }
+
+        salvar_tarefas();
         tarefa_editando = null;
     }
 });
@@ -151,6 +162,12 @@ function mostrar_tarefas() {
         }
         checkbox.addEventListener('change', function(){ //atualiza o bloco ao clicar no checkbox
             tarefas[i].concluida = checkbox.checked;
+            if (checkbox.checked) {
+                mostrar_mensagem('Tarefa concluída!');
+            }
+            else {
+                mostrar_mensagem('Tarefa marcada como pendente.');
+            }
             salvar_tarefas();
             atualizar_barra_progresso();
 
@@ -220,6 +237,7 @@ function mostrar_tarefas() {
 
             if(confirmacao){
                 tarefas.splice(i, 1); //splice - sintaxe nova
+                mostrar_mensagem('Tarefa excluída!');
                 salvar_tarefas();
                 mostrar_tarefas();
                 atualizar_barra_progresso();
@@ -248,10 +266,10 @@ function mostrar_tarefas() {
 
             try {
                 await navigator.clipboard.writeText(texto);
-                alert('Tarefa copiada!');
+                mostrar_mensagem('Tarefa copiada!');
             }
             catch (erro){
-                alert('Não foi possível copiar a tarefa.');
+                mostrar_mensagem('Não foi possível copiar a tarefa.');
             }
         });
 
@@ -328,7 +346,7 @@ function salvar_tarefas(){ //feita para não perder as tarefas ao atualizar a p�
         localStorage.setItem('tarefas', tarefas_em_texto);
     }
     catch(erro){
-        alert('Não foi possível salvar as tarefas neste navegador.');
+        mostrar_mensagem('Não foi possível salvar as tarefas neste navegador.');
     }
 }
 
@@ -409,7 +427,7 @@ async function enviar_notificacao(texto){
 
     if(!('Notification' in window)){
         notificacoes.checked = false;
-        alert('Notificações não suportadas.');
+        mostrar_mensagem('Notificações não suportadas.');
         return;
     }
 
@@ -423,12 +441,12 @@ async function enviar_notificacao(texto){
         }
         else if(permissao !== 'granted'){
             notificacoes.checked = false;
-            alert('A permissão para notificações não foi concedida.');
+            mostrar_mensagem('A permissão para notificações não foi concedida.');
         }
     }
     catch(erro){
         notificacoes.checked = false;
-        alert('Não foi possível exibir a notificação neste navegador.');
+        mostrar_mensagem('Não foi possível exibir a notificação neste navegador.');
     }
 }
 
@@ -444,12 +462,106 @@ compartilhar_link.addEventListener('click', async function(){
 
     try {
         await navigator.clipboard.writeText(texto);
-        alert('Link copiado!');
+        mostrar_mensagem('Link copiado!');
     }
     catch (erro) {
-        alert('Não foi possível copiar o link.');
+        mostrar_mensagem('Não foi possível copiar o link.');
     }
 });
+
+exportar_arquivo.addEventListener('click', function(){
+    if(tarefas.length == 0){
+        mostrar_mensagem('Não há tarefas disponíveis para exportar.');
+        return;
+    }
+
+    let conteudo = JSON.stringify(tarefas, null, 4); //stringify - sintaxe nova
+
+    let arquivo = new Blob([conteudo], { //blob - sintaxe nova
+        type: 'application/json'
+    });
+
+    let url = URL.createObjectURL(arquivo); //createobjecturl - sintaxe nova
+
+    let link = document.createElement('a');
+    link.href = url;
+    link.download = 'minhas_tarefas.json';
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(function() {
+        URL.revokeObjectURL(url);
+    }, 1000);
+});
+
+importar_arquivo.addEventListener('change', async function(){
+    let arquivo = importar_arquivo.files[0];
+
+    if (!arquivo){
+        return;
+    }
+
+    try {
+        let conteudo = await arquivo.text();
+        let tarefas_importadas = JSON.parse(conteudo);
+
+        if (!Array.isArray(tarefas_importadas)){
+            mostrar_mensagem('O arquivo deve conter uma lista de tarefas.');
+            return;
+        }
+
+        for (let i = 0; i < tarefas_importadas.length; i++){
+            let tarefa = tarefas_importadas[i];
+
+            if(!tarefa || typeof tarefa.titulo != 'string' || tarefa.titulo.trim() == '' || typeof tarefa.descricao != 'string' || typeof tarefa.concluida != 'boolean' || typeof tarefa.data_criacao != 'string' || isNaN(Date.parse(tarefa.data_criacao))){ //isnan - sintaxe nova
+                mostrar_mensagem('O arquivo contém uma tarefa inválida.');
+                return;
+            }
+        }
+
+        for (let i = 0; i < tarefas_importadas.length; i++) {
+            tarefas.push(tarefas_importadas[i]);
+        }
+
+        filtro_atual = 'todas';
+        atualizar_filtros();
+        mostrar_tarefas();
+        atualizar_barra_progresso();
+
+        mostrar_mensagem('Tarefas importadas!');
+        salvar_tarefas();
+    }
+    catch (erro) {
+        mostrar_mensagem('Não foi possível ler o arquivo JSON.');
+    }
+    finally { //finally - sintaxe nova
+        importar_arquivo.value = '';
+    }
+});
+
+function mostrar_mensagem(texto){
+    clearTimeout(tempo_mensagem);
+
+    if(mensagem_anterior){
+        mensagem_anterior.textContent = '';
+    }
+
+    let janela_aberta = document.querySelector('dialog[open]');
+    let destino = mensagem;
+
+    if(janela_aberta){
+        destino = janela_aberta.querySelector('.mensagem_dialogo');
+    }
+
+    destino.textContent = texto;
+    mensagem_anterior = destino;
+
+    tempo_mensagem = setTimeout(function(){
+        destino.textContent = '';
+    }, 3000);
+}
 
 atualizar_filtros(); //sempre carregam os dados quando a página é atualizadd
 mostrar_tarefas(); //sempre carregam os dados quando a página é atualizadd
